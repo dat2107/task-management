@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<h2>Danh sách công việc</h2>
+
+<!-- Form Tìm kiếm -->
+<form th:action="@{/tasks/search}" method="get">
+    <input type="text" name="name" placeholder="Tìm theo tên...">
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<!-- Form Lọc trạng thái -->
+<form th:action="@{/tasks/filter/status}" method="get">
+    <select name="status">
+        <option value="">--Chọn trạng thái--</option>
+        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+    </select>
+    <button type="submit">Lọc</button>
+</form>
+
+<!-- Form lọc theo giờ -->
+<form th:action="@{/tasks/filter/hours}" method="get" style="margin-top: 10px;">
+    <input type="number" name="min" placeholder="Min giờ">
+    <input type="number" name="max" placeholder="Max giờ">
+    <button type="submit">Lọc theo giờ</button>
+</form>
+
+<!-- Nút Sắp xếp -->
+<a th:href="@{/tasks/sort}">Sắp xếp theo tên (A-Z)</a>
+&nbsp;|&nbsp;
+<a th:href="@{/tasks/create}">➕ Thêm mới</a>
+
+<hr/>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Mô tả</th>
+        <th>Giờ</th>
+        <th>Ảnh</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="task : ${tasks}">
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.name}"></td>
+        <td th:text="${task.description}"></td>
+        <td th:text="${task.hours}"></td>
+        <td>
+            <img th:if="${task.image != null}"
+                 th:src="@{'/uploads/' + ${task.image}}"
+                 alt="No Image" width="80">
+        </td>
+        <td th:text="${task.status}"></td>
+        <td>
+            <a th:href="@{'/tasks/edit/' + ${task.id}}">Sửa</a> |
+            <a th:href="@{'/tasks/delete/' + ${task.id}}"
+               onclick="return confirm('Bạn chắc chắn muốn xóa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

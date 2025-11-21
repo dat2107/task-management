@@ -1,0 +1,22 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+input, select, textarea {
+    width: 300px;
+    padding: 6px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 6px 12px;
+    background-color: #3A6EA5;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2A5275;
+}
